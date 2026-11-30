@@ -1,12 +1,3 @@
-% ============================================================
-% VERSAO UNIFICADA PARA SWISH - sem necessidade de consults externos
-% Copie todo este arquivo para https://swish.swi-prolog.org/
-% ============================================================
-
-% Projeto A3 - Base de fatos biograficos e profissionais.
-% Criterio: ano do lancamento comercial original.
-% Fontes e ressalvas: docs/levantamento_biografico.md e docs/pesquisa_e_referencias.md.
-
 pessoa(jason_statham).
 pessoa(barry_statham).
 pessoa(eileen_yates).
@@ -33,14 +24,12 @@ resultado_competicao(jason_statham, jogos_commonwealth_auckland_1990, trampolim_
 resultado_competicao(jason_statham, jogos_commonwealth_auckland_1990, trampolim_3m, 11).
 resultado_competicao(jason_statham, jogos_commonwealth_auckland_1990, plataforma_10m, 11).
 
-% As duas profissoes sao mantidas juntas para evitar aviso de discontiguous.
 profissao(jason_statham, modelo).
 profissao(jason_statham, ator).
 trabalho_modelo(jason_statham, french_connection).
 trabalho_modelo(jason_statham, levis).
 trabalho_modelo(jason_statham, tommy_hilfiger).
 
-% filme(Identificador, AnoLancamentoComercial).
 filme(lock_stock_and_two_smoking_barrels, 1998).
 filme(snatch, 2000).
 filme(the_transporter, 2002).
@@ -91,7 +80,6 @@ titulo_original(a_working_man, 'A Working Man').
 titulo_original(shelter, 'Shelter').
 titulo_original(mutiny, 'Mutiny').
 
-% atuou_em(Ator, Filme, Personagem).
 atuou_em(jason_statham, lock_stock_and_two_smoking_barrels, bacon).
 atuou_em(jason_statham, snatch, turkish).
 atuou_em(jason_statham, the_transporter, frank_martin).
@@ -117,7 +105,6 @@ atuou_em(jason_statham, a_working_man, levon_cade).
 atuou_em(jason_statham, shelter, mason).
 atuou_em(jason_statham, mutiny, cole_reed).
 
-% trabalhou_com_diretor(Ator, Filme, Diretor).
 trabalhou_com_diretor(jason_statham, lock_stock_and_two_smoking_barrels, guy_ritchie).
 trabalhou_com_diretor(jason_statham, snatch, guy_ritchie).
 trabalhou_com_diretor(jason_statham, the_transporter, louis_leterrier).
@@ -144,7 +131,6 @@ trabalhou_com_diretor(jason_statham, a_working_man, david_ayer).
 trabalhou_com_diretor(jason_statham, shelter, ric_roman_waugh).
 trabalhou_com_diretor(jason_statham, mutiny, jean_francois_richet).
 
-% Generos: apenas classificacoes cobertas pela pesquisa documentada.
 genero(lock_stock_and_two_smoking_barrels, comedia).
 genero(lock_stock_and_two_smoking_barrels, crime).
 genero(snatch, comedia).
@@ -184,17 +170,12 @@ genero(a_working_man, acao).
 genero(shelter, acao).
 genero(mutiny, acao).
 
-% Vida pessoal: somente dados publicos e relevantes para o trabalho.
 parceira(jason_statham, rosie_huntington_whiteley).
 noivado(jason_statham, rosie_huntington_whiteley, 2016).
 filho_de(jack_oscar_statham, jason_statham).
 filha_de(isabella_james_statham, jason_statham).
 ano_nascimento(jack_oscar_statham, 2017).
 ano_nascimento(isabella_james_statham, 2022).
-
-% Premiacoes, indicacoes e homenagens.
-% Fonte detalhada e ressalvas: docs/premiacoes_e_indicacoes.md.
-% reconhecimento_individual(Pessoa, Evento, Ano, Categoria, Obra, Resultado).
 
 reconhecimento_individual(jason_statham, women_film_critics_circle, 2006,
     personagem_masculino_mais_ofensivo, crank, vencedor).
@@ -221,18 +202,11 @@ reconhecimento_individual(jason_statham, the_baldies, 2026,
 reconhecimento_individual(jason_statham, the_baldies, 2026,
     melhor_ator_careca, nenhuma_obra_especifica, indicado).
 
-% Indicacoes de filme/equipe: nao atribuir como premio individual ao ator.
-% indicacao_coletiva(Obra, Evento, Ano, Categoria).
 indicacao_coletiva(expend4bles, razzie, 2024, pior_filme).
 indicacao_coletiva(expend4bles, razzie, 2024, pior_dupla_de_cena_qualquer_dois_mercenarios).
 
-% Homenagem esportiva separada de premios cinematograficos.
-% homenagem(Pessoa, Instituicao, Ano, Descricao).
 homenagem(jason_statham, international_sports_hall_of_fame, 2014,
     classe_de_2014_relacionada_a_trajetoria_esportiva).
-
-% Regras e inferencias em PROLOG.
-% Requer fatos.pl e premiacoes.pl carregados anteriormente.
 
 ator(Pessoa) :-
     profissao(Pessoa, ator).
@@ -256,7 +230,6 @@ filme_do_genero(Pessoa, Filme, Genero) :-
 filme_com_diretor(Pessoa, Diretor, Filme) :-
     trabalhou_com_diretor(Pessoa, Filme, Diretor).
 
-% setof/3 agrupa por diretor; a regra exige pelo menos dois filmes diferentes.
 colaboracao_recorrente(Pessoa, Diretor) :-
     setof(Filme, trabalhou_com_diretor(Pessoa, Filme, Diretor), Filmes),
     Filmes = [_, _ | _].
@@ -325,7 +298,6 @@ data_maior_ou_igual(data(Ano, Mes, Dia), data(AnoN, MesN, DiaN)) :-
     ; Ano =:= AnoN, Mes =:= MesN, Dia >= DiaN
     ), !.
 
-% Idade exata na data indicada, considerando a ocorrencia do aniversario.
 idade_em_data(Pessoa, data(Ano, Mes, Dia), Idade) :-
     data_valida(data(Ano, Mes, Dia)),
     data_nascimento(Pessoa, data(AnoN, MesN, DiaN)),
@@ -336,14 +308,12 @@ idade_em_data(Pessoa, data(Ano, Mes, Dia), Idade) :-
         Idade is Ano - AnoN - 1
     ).
 
-% Idade que a pessoa completa durante determinado ano.
 idade_completada_no_ano(Pessoa, Ano, Idade) :-
     integer(Ano),
     data_nascimento(Pessoa, data(AnoNascimento, _, _)),
     Ano >= AnoNascimento,
     Idade is Ano - AnoNascimento.
 
-% Contagem recursiva para demonstrar recursividade.
 conta_elementos([], 0).
 conta_elementos([_ | Cauda], Total) :-
     conta_elementos(Cauda, Parcial),
